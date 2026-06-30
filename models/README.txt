@@ -1,0 +1,1 @@
+Model weights (yolov8n.pt) are auto-downloaded by Ultralytics on first run if internet access is available. For fully offline deployment, manually place yolov8n.pt / yolov8s.pt / yolov8m.pt in this folder.
