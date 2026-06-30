@@ -34,7 +34,7 @@ load_css(st.session_state.theme)
 with st.sidebar:
     logo_path = os.path.join("assets", "logo.png")
     if os.path.exists(logo_path):
-        st.image(logo_path, use_container_width=True)
+        st.image(logo_path)
     st.markdown(
         "<h2 style='text-align:center;'>🎯 YOLOv8 Detection</h2>",
         unsafe_allow_html=True,

@@ -67,7 +67,7 @@ else:
             color_discrete_sequence=["#7c3aed"],
         )
         fig.update_layout(template="plotly_dark" if st.session_state.theme == "Dark" else "plotly_white")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig)
 
     with tab2:
         col_a, col_b = st.columns(2)
@@ -79,8 +79,7 @@ else:
                 hole=0.4,
             )
             fig_pie.update_layout(template="plotly_dark" if st.session_state.theme == "Dark" else "plotly_white")
-            st.plotly_chart(fig_pie, use_container_width=True)
-        with col_b:
+            st.plotly_chart(fig_pie)
             fig_bar = px.bar(
                 class_df.head(15), x="object_name", y="count",
                 title="Detection Count by Object",
@@ -88,8 +87,7 @@ else:
                 color_continuous_scale="Purp",
             )
             fig_bar.update_layout(template="plotly_dark" if st.session_state.theme == "Dark" else "plotly_white")
-            st.plotly_chart(fig_bar, use_container_width=True)
-
+            st.plotly_chart(fig_bar)
     with tab3:
         source_df = get_source_type_distribution()
         fig_source = px.bar(
@@ -98,8 +96,7 @@ else:
             color_discrete_sequence=["#4f46e5", "#7c3aed", "#2563eb"],
         )
         fig_source.update_layout(template="plotly_dark" if st.session_state.theme == "Dark" else "plotly_white")
-        st.plotly_chart(fig_source, use_container_width=True)
-
+        st.plotly_chart(fig_source)
     with tab4:
         fig_gauge = go.Figure(go.Indicator(
             mode="gauge+number",
@@ -116,12 +113,11 @@ else:
             },
         ))
         fig_gauge.update_layout(template="plotly_dark" if st.session_state.theme == "Dark" else "plotly_white")
-        st.plotly_chart(fig_gauge, use_container_width=True)
-        c1, c2, c3 = st.columns(3)
+        st.plotly_chart(fig_gauge)
         c1.metric("Min Confidence", f"{conf_stats['min']*100:.1f}%")
         c2.metric("Avg Confidence", f"{conf_stats['average']*100:.1f}%")
         c3.metric("Max Confidence", f"{conf_stats['max']*100:.1f}%")
 
     st.markdown("---")
     st.subheader("📋 Class Distribution Table")
-    st.dataframe(class_df, use_container_width=True, hide_index=True)
+    st.dataframe(class_df, hide_index=True)
