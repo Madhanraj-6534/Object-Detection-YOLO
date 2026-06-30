@@ -49,7 +49,7 @@ if uploaded_video is not None:
     else:
         st.video(uploaded_video)
 
-        if st.button("🚀 Start Video Detection", use_container_width=True):
+        if st.button("🚀 Start Video Detection"):
             try:
                 input_temp = tempfile.NamedTemporaryFile(delete=False, suffix=".mp4", dir="uploads")
                 input_temp.write(uploaded_video.read())
@@ -91,7 +91,7 @@ if uploaded_video is not None:
                         data=f,
                         file_name=output_filename,
                         mime="video/mp4",
-                        use_container_width=True,
+
                     )
 
                 os.unlink(input_temp.name)

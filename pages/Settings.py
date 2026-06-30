@@ -77,7 +77,7 @@ col1, col2 = st.columns(2)
 with col1:
     st.caption("Database location: `database/detections.db`")
 with col2:
-    if st.button("🗑️ Clear All Detection History", use_container_width=True):
+    if st.button("🗑️ Clear All Detection History"):
         clear_all_history()
         st.success("✅ All detection history cleared.")
 

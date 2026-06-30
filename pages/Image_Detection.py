@@ -62,7 +62,7 @@ if uploaded_file is not None:
             col1, col2 = st.columns(2)
             with col1:
                 st.subheader("Original Image")
-                st.image(cv2.cvtColor(image, cv2.COLOR_BGR2RGB), use_container_width=True)
+                st.image(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
 
             with st.spinner("🔍 Running YOLOv8 detection..."):
                 start = time.time()
@@ -71,7 +71,7 @@ if uploaded_file is not None:
 
             with col2:
                 st.subheader("Detected Objects")
-                st.image(cv2.cvtColor(annotated_image, cv2.COLOR_BGR2RGB), use_container_width=True)
+                st.image(cv2.cvtColor(annotated_image, cv2.COLOR_BGR2RGB))
 
             st.success(f"✅ Detection completed in {elapsed:.2f} seconds — {len(detections)} object(s) found.")
 
@@ -81,7 +81,7 @@ if uploaded_file is not None:
                     {"No.": i + 1, "Object": d["label"], "Confidence": format_confidence(d["confidence"])}
                     for i, d in enumerate(detections)
                 ]
-                st.dataframe(table_data, use_container_width=True, hide_index=True)
+                st.dataframe(table_data,hide_index=True)
             else:
                 st.warning("No objects detected. Try lowering the confidence threshold in Settings.")
 
@@ -100,10 +100,10 @@ if uploaded_file is not None:
                         data=f,
                         file_name=output_filename,
                         mime="image/jpeg",
-                        use_container_width=True,
+        
                     )
             with col_b:
-                if st.button("📄 Generate PDF Report", use_container_width=True):
+                if st.button("📄 Generate PDF Report"):
                     with st.spinner("Generating report..."):
                         pdf_path = generate_pdf_report(output_path, detections, model_name)
                     with open(pdf_path, "rb") as f:
@@ -112,7 +112,7 @@ if uploaded_file is not None:
                             data=f,
                             file_name=os.path.basename(pdf_path),
                             mime="application/pdf",
-                            use_container_width=True,
+    
                         )
 
         except Exception as e:
@@ -127,4 +127,4 @@ else:
             cols = st.columns(min(4, len(samples)))
             for i, s in enumerate(samples[:4]):
                 with cols[i]:
-                    st.image(os.path.join(sample_dir, s), caption=s, use_container_width=True)
+                    st.image(os.path.join(sample_dir, s), caption=s)

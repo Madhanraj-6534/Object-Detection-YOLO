@@ -50,8 +50,8 @@ model_name = st.session_state.selected_model
 col1, col2 = st.columns([1, 3])
 with col1:
     cam_index = st.number_input("Camera Index", min_value=0, max_value=5, value=0, step=1)
-    start_btn = st.button("▶️ Start Webcam", use_container_width=True, disabled=st.session_state.webcam_running)
-    stop_btn = st.button("⏹️ Stop Webcam", use_container_width=True, disabled=not st.session_state.webcam_running)
+    start_btn = st.button("▶️ Start Webcam",disabled=st.session_state.webcam_running)
+    stop_btn = st.button("⏹️ Stop Webcam", disabled=not st.session_state.webcam_running)
     fps_placeholder = st.empty()
     detection_count_placeholder = st.empty()
 
@@ -88,7 +88,7 @@ if st.session_state.webcam_running:
             frame_placeholder.image(
                 cv2.cvtColor(annotated_frame, cv2.COLOR_BGR2RGB),
                 channels="RGB",
-                use_container_width=True,
+                
             )
             fps_placeholder.metric("FPS", fps)
             detection_count_placeholder.metric("Objects Detected (session)", detection_total)

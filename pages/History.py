@@ -54,7 +54,7 @@ st.markdown(f"### Found **{len(results)}** record(s)")
 
 col_a, col_b = st.columns([3, 1])
 with col_b:
-    if st.button("🗑️ Clear All History", use_container_width=True):
+    if st.button("🗑️ Clear All History"):
         clear_all_history()
         st.success("History cleared.")
         st.rerun()
@@ -70,7 +70,7 @@ if results:
             "Confidence": format_confidence(r["confidence"]),
             "Model": r["model_used"],
         })
-    st.dataframe(table_rows, use_container_width=True, hide_index=True)
+    st.dataframe(table_rows,hide_index=True)
 
     st.markdown("---")
     st.subheader("🖼️ Detection Images")
@@ -80,7 +80,7 @@ if results:
         for i, r in enumerate(image_records[:20]):
             with cols[i % 4]:
                 st.image(r["image_path"], caption=f"{r['object_name']} ({format_confidence(r['confidence'])})",
-                          use_container_width=True)
+                          )
     else:
         st.caption("No image previews available for these records.")
 
